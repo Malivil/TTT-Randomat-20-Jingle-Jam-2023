@@ -34,7 +34,7 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    if not ROLE_ADMIN or ROLE_ADMIN == -1 then return end
+    if not ROLE_ADMIN or ROLE_ADMIN == Randomat.MISSING_ROLE then return false end
 
     local has_detective = false
     for _, p in ipairs(self:GetAlivePlayers()) do
@@ -43,7 +43,9 @@ function EVENT:Condition()
         end
     end
 
-    return has_detective and Randomat:CanRoleSpawn(ROLE_ADMIN)
+    if not has_detective then return false, "No living detective found" end
+
+    return Randomat:CanRoleSpawn(ROLE_ADMIN), "Admin role is disabled"
 end
 
 function EVENT:GetConVars()

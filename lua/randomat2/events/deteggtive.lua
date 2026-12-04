@@ -102,7 +102,7 @@ function EVENT:Condition()
         end
     end
 
-    return has_detective
+    return has_detective, "No living detective found"
 end
 
 function EVENT:GetConVars()
